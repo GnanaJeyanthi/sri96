@@ -6,7 +6,7 @@ export default function IntroVideo({ isVisible, onFinish }) {
     if (!isVisible) return undefined;
     const timer = setTimeout(() => {
       onFinish();
-    }, 3000);
+    }, 5000);
     return () => clearTimeout(timer);
   }, [isVisible, onFinish]);
 
@@ -18,7 +18,7 @@ export default function IntroVideo({ isVisible, onFinish }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: 'easeInOut' }}
-          className="fixed inset-0 z-50 w-screen h-screen bg-black overflow-hidden"
+          className="fixed inset-0 z-50 w-full h-[100dvh] bg-black overflow-hidden flex items-center justify-center"
         >
           <video
             src="/videos/intro.mp4"
@@ -27,7 +27,7 @@ export default function IntroVideo({ isVisible, onFinish }) {
             playsInline
             onEnded={onFinish}
             onError={onFinish}
-            className="w-screen h-screen object-cover"
+            className="w-full h-full object-contain md:object-cover"
           />
 
           <button
