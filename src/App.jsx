@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import IntroVideo from './components/IntroVideo';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import MarqueeStrip from './components/MarqueeStrip';
@@ -7,6 +8,7 @@ import CartDrawer from './components/CartDrawer';
 import Footer from './components/Footer';
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true);
   const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -59,6 +61,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#061310] text-white flex flex-col overflow-x-hidden">
+      <IntroVideo isVisible={showIntro} onFinish={() => setShowIntro(false)} />
       <Navbar
         cartCount={cartCount}
         onOpenCart={() => setIsCartOpen(true)}
